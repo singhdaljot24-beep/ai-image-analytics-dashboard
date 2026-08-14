@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Analytics Dashboard</title>
+    <!-- Outfit Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="glass-bg-container">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        
+        <div class="app-container">
+            <header class="app-header glass-panel">
+                <div class="logo">
+                    <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+                    <h1>Vision<span>Analytics</span></h1>
+                </div>
+                <p>Upload any image to run neural detection, color metrics, and aesthetic quality calculations.</p>
+            </header>
+
+            <main class="dashboard-grid">
+                <!-- LEFT SECTION: Upload & Ingestion -->
+                <section class="grid-col glass-panel upload-section">
+                    <h2 class="panel-title"><i class="fa-solid fa-cloud-arrow-up"></i> Image Ingestion</h2>
+                    
+                    <div id="drop-zone" class="drop-zone">
+                        <input type="file" id="file-input" accept="image/*" class="file-input">
+                        <div class="drop-zone-content">
+                            <i class="fa-solid fa-image drop-icon animate-pulse"></i>
+                            <p class="drop-title">Drag & Drop Image Here</p>
+                            <p class="drop-subtitle">or click to browse your files</p>
+                            <span class="btn-primary">Browse Files</span>
+                        </div>
+                        <img id="image-preview" class="image-preview" src="" alt="Uploaded image preview">
+                        <canvas id="overlay-canvas" class="overlay-canvas"></canvas>
+                    </div>
+
+                    <div id="metadata-panel" class="metadata-panel fade-in hidden">
+                        <h3>Image Properties</h3>
+                        <div class="metadata-grid">
+                            <div class="meta-item">
+                                <span class="meta-label">Resolution</span>
+                                <span id="meta-resolution" class="meta-value">-</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Aspect Ratio</span>
+                                <span id="meta-ratio" class="meta-value">-</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Color Mode</span>
+                                <span id="meta-mode" class="meta-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RIGHT SECTION: AI Insights -->
+                <section class="grid-col glass-panel results-section">
+                    <h2 class="panel-title"><i class="fa-solid fa-chart-simple"></i> Analysis Insights</h2>
+                    
+                    <div id="empty-state" class="empty-state">
+                        <i class="fa-solid fa-arrow-left arrow-indicator"></i>
+                        <p>Upload an image to trigger the AI Vision model and process insights.</p>
+                    </div>
+
+                    <div id="loader" class="loader hidden">
+                        <div class="spinner"></div>
+                        <p>Extracting color structures and compiling vision predictions...</p>
+                    </div>
+
+                    <div id="results-content" class="results-content hidden">
+                        <!-- AI Scores -->
+                        <div class="results-group">
+                            <h3>Aesthetic & Quality Scoring</h3>
+                            <div class="score-row">
+                                <div class="score-card">
+                                    <div class="score-circle" id="aesthetic-circle">0.0</div>
+                                    <span class="score-name">Aesthetic Score</span>
+                                </div>
+                                <div class="score-card">
+                                    <div class="score-circle" id="composition-circle">0.0</div>
+                                    <span class="score-name">Composition</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dominant Colors -->
+                        <div class="results-group">
+                            <h3>Dominant Color Palette</h3>
+                            <div class="palette-container" id="palette-container">
+                                <!-- Dynamic Palette Items -->
+                            </div>
+                            <p class="copy-hint"><i class="fa-regular fa-lightbulb"></i> Click any color block to copy Hex code</p>
+                        </div>
+
+                        <!-- Vision Detections -->
+                        <div class="results-group">
+                            <h3>Neural Object Detections</h3>
+                            <ul class="detection-list" id="detection-list">
+                                <!-- Dynamic Detection List Items -->
+                            </ul>
+                        </div>
+
+                        <!-- Tech Specs -->
+                        <div class="results-group">
+                            <h3>Statistical Metrics</h3>
+                            <div class="spec-row">
+                                <div class="spec-bar-group">
+                                    <div class="spec-bar-label">
+                                        <span>Brightness</span>
+                                        <span id="label-brightness">0%</span>
+                                    </div>
+                                    <div class="spec-bar-bg">
+                                        <div id="bar-brightness" class="spec-bar-fill fill-brightness"></div>
+                                    </div>
+                                </div>
+                                <div class="spec-bar-group">
+                                    <div class="spec-bar-label">
+                                        <span>Contrast Ratio</span>
+                                        <span id="label-contrast">0%</span>
+                                    </div>
+                                    <div class="spec-bar-bg">
+                                        <div id="bar-contrast" class="spec-bar-fill fill-contrast"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Notification system for color copy -->
+    <div id="toast" class="toast hidden">Copied Hex code!</div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
